@@ -1,29 +1,38 @@
+
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8">
- <link rel="manifest" href="./manifest.json">
+<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#4c1d95">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Project ₹66,795</title>
 <meta name="claude:search" content="A reverse savings challenge tracker for 2027. Log cash deposits, tick off amounts from ₹365 down to ₹1 on a grid, and follow progress with a ring, charts and monthly milestones.">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--bg:#f6f5f9;--card:#fff;--ink:#1d1630;--mute:#6c657d;--line:#e7e4ef;--p:#4c1d95;--pt:#4c1d95;--g:#147a4b;--gs:#e2f4ea;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14101f;--card:#1e1830;--ink:#f1eefa;--mute:#a9a1bd;--line:#342c4a;--p:#6d3fd1;--pt:#c4a8ff;--g:#4fd399;--gs:#15392b;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#14101f;--card:#1e1830;--ink:#f1eefa;--mute:#a9a1bd;--line:#342c4a;--p:#6d3fd1;--pt:#c4a8ff;--g:#4fd399;--gs:#15392b;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
 main{max-width:860px;margin:auto;padding:16px 14px 100px}
-h1{font-size:22px;margin:4px 0 14px}h2{font-size:17px;margin:0 0 10px}
+h1{font-size:22px;margin:4px 0 14px}
+h2{font-size:17px;margin:0 0 10px}
 section{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 12px #2a135014}
 .hero{background:var(--p);color:#fff;display:flex;gap:16px;align-items:center}
 .ring{width:108px;height:108px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#6ee7a8 var(--v),#ffffff30 0)}
 .ring b{width:84px;height:84px;border-radius:50%;background:var(--p);display:grid;place-items:center;font-size:19px}
 .big{font-size:32px;font-weight:800;line-height:1.2}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stats b{display:block;font-size:19px}.stats span,small{color:var(--mute);font-size:12px}
-.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:var(--g);transition:width .5s}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats b{display:block;font-size:19px}
+.stats span,small{color:var(--mute);font-size:12px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--g);transition:width .5s}
 button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;min-width:0}
-button{cursor:pointer;font-weight:600}button:focus-visible,input:focus-visible{outline:3px solid #8b5cf6}
+button{cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid #8b5cf6}
 .pri{background:var(--p);border-color:var(--p);color:#fff}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;margin-top:10px}
@@ -31,111 +40,438 @@ button{cursor:pointer;font-weight:600}button:focus-visible,input:focus-visible{o
 #grid .done{background:var(--gs);color:var(--g);text-decoration:line-through;border-color:transparent}
 #grid .today{background:var(--p);color:#fff;box-shadow:0 0 0 3px #8b5cf680}
 #add{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(92%,420px);padding:15px;border-radius:16px;box-shadow:0 8px 24px #4c1d9560}
-svg{width:100%;display:block}svg text{fill:var(--mute);font-size:10px}
+svg{width:100%;display:block}
+svg text{fill:var(--mute);font-size:10px}
 .item{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:right;padding:6px 2px;border-top:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
-dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(94%,400px);padding:18px}dialog::backdrop{background:#140a2899}
-dialog label{display:block;margin-bottom:10px;font-weight:600}dialog input,dialog select{width:100%}
-#toast{position:fixed;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top,0px));max-width:420px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;z-index:9}#toast:empty{display:none}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:right;padding:6px 2px;border-top:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(94%,400px);padding:18px}
+dialog::backdrop{background:#140a2899}
+dialog label{display:block;margin-bottom:10px;font-weight:600}
+dialog input,dialog select{width:100%}
+#toast{position:fixed;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top,0px));max-width:420px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;z-index:9}
+#toast:empty{display:none}
 @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
 body{background:radial-gradient(90% 320px at 50% 0,#7c3aed14,transparent),var(--bg);background-repeat:no-repeat;-webkit-font-smoothing:antialiased}
-h1{font-size:25px;font-weight:800;letter-spacing:-.03em;margin:8px 2px 18px}h2{font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
+h1{font-size:25px;font-weight:800;letter-spacing:-.03em;margin:8px 2px 18px}
+h2{font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
 section{border:1px solid var(--line);border-radius:22px;padding:20px 18px;margin-bottom:14px;box-shadow:0 1px 2px #1d16300a,0 14px 34px -18px #3b147033}
 .hero{background:linear-gradient(135deg,#2a0e5c,#4c1d95 55%,#6d34c9);border:1px solid #ffffff26;padding:28px 20px;box-shadow:0 20px 40px -18px #4c1d95b3}
-.ring{width:116px;height:116px;background:conic-gradient(#f3d28b var(--v),#ffffff24 0)}.ring b{width:98px;height:98px;background:#35126b}
+.ring{width:116px;height:116px;background:conic-gradient(#f3d28b var(--v),#ffffff24 0)}
+.ring b{width:98px;height:98px;background:#35126b}
 .big{font-size:38px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.stats{gap:0 14px}.stats>div{border-top:1px solid var(--line);padding:11px 0}.stats b{font-size:21px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.bar{height:10px}.bar i{background:linear-gradient(90deg,#15915a,#42c98a)}
+.stats{gap:0 14px}
+.stats>div{border-top:1px solid var(--line);padding:11px 0}
+.stats b{font-size:21px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bar{height:10px}
+.bar i{background:linear-gradient(90deg,#15915a,#42c98a)}
 button,input,select{border-radius:12px}
 #grid button{border-radius:14px;font-variant-numeric:tabular-nums}
 .pri,#grid .today{background:linear-gradient(135deg,#4c1d95,#7438d6);border-color:transparent}
 #add{font-size:16px;font-weight:800;border-radius:999px;box-shadow:0 14px 30px -8px #4c1d95b3}
 dialog{border-radius:26px;padding:22px;box-shadow:0 30px 70px #0006}
-</style></head><body>
+</style>
+</head>
+
+<body>
 <main>
 <h1>Project ₹66,795</h1>
-<section class="hero"><div class="ring" id="ring"><b id="pct"></b></div><div><div>Total in your money bank</div><div class="big" id="total"></div><div style="margin-top:8px;padding:8px 12px;border-radius:12px;background:#ffffff1f"><b id="left" style="display:block;font-size:20px;color:#f3d28b"></b>left to reach ₹66,795</div><div id="today"></div></div></section>
-<section><div id="bars"></div><div class="stats" id="stats"></div></section>
-<section><h2>365 amounts</h2><div class="row"><input id="q" type="number" inputmode="numeric" placeholder="Search a number" style="flex:1"><select id="f" aria-label="Filter"><option value="all">All</option><option value="pending">Pending</option><option value="done">Completed</option></select></div><div id="grid"></div></section>
-<section><h2>Saved each month</h2><div id="mchart"></div><h2>Running total of all deposits</h2><div id="tchart"></div></section>
-<section><h2>Monthly milestones</h2><small>Cumulative challenge savings against the target at each month end.</small><table id="miles"></table></section>
-<section><h2>Savings history</h2><div class="row"><button id="undo">Undo last deposit</button><button id="csv" hidden>Export CSV</button><button id="reset">Reset challenge</button></div><div id="hist"></div><small>Data is saved in this browser on this device. Clearing browser data erases it, so export a CSV regularly.</small></section>
+
+<section class="hero">
+<div class="ring" id="ring"><b id="pct"></b></div>
+<div>
+<div>Total in your money bank</div>
+<div class="big" id="total"></div>
+<div style="margin-top:8px;padding:8px 12px;border-radius:12px;background:#ffffff1f">
+<b id="left" style="display:block;font-size:20px;color:#f3d28b"></b>
+left to reach ₹66,795
+</div>
+<div id="today"></div>
+</div>
+</section>
+
+<section>
+<div id="bars"></div>
+<div class="stats" id="stats"></div>
+</section>
+
+<section>
+<h2>365 amounts</h2>
+<div class="row">
+<input id="q" type="number" inputmode="numeric" placeholder="Search a number" style="flex:1">
+<select id="f" aria-label="Filter">
+<option value="all">All</option>
+<option value="pending">Pending</option>
+<option value="done">Completed</option>
+</select>
+</div>
+<div id="grid"></div>
+</section>
+
+<section>
+<h2>Saved each month</h2>
+<div id="mchart"></div>
+<h2>Running total of all deposits</h2>
+<div id="tchart"></div>
+</section>
+
+<section>
+<h2>Monthly milestones</h2>
+<small>Cumulative challenge savings against the target at each month end.</small>
+<table id="miles"></table>
+</section>
+
+<section>
+<h2>Savings history</h2>
+<div class="row">
+<button id="undo">Undo last deposit</button>
+<button id="csv">Export CSV</button>
+<button id="reset">Reset challenge</button>
+</div>
+<div id="hist"></div>
+<small>Data is saved in this browser on this device. Clearing browser data erases it, so export a CSV regularly.</small>
+</section>
 </main>
+
 <button class="pri" id="add">Add Savings</button>
 <div id="toast" role="status"></div>
-<dialog id="dlg"><h2 id="dt"></h2>
-<label>Deposit type<select id="type"><option value="challenge">Challenge deposit (ticks a number)</option><option value="extra">Extra savings</option></select></label>
-<label>Amount deposited (₹)<input id="amt" type="number" inputmode="numeric"></label>
-<label>Deposit date<input id="date" type="date"></label>
-<label>Note (optional)<input id="note" maxlength="120"></label>
+
+<dialog id="dlg">
+<h2 id="dt"></h2>
+<label>Deposit type
+<select id="type">
+<option value="challenge">Challenge deposit (ticks a number)</option>
+<option value="extra">Extra savings</option>
+</select>
+</label>
+<label>Amount deposited (₹)
+<input id="amt" type="number" inputmode="numeric">
+</label>
+<label>Deposit date
+<input id="date" type="date">
+</label>
+<label>Note (optional)
+<input id="note" maxlength="120">
+</label>
 <p id="err" role="alert" style="color:#d9364f"></p>
-<div class="row"><button class="pri" id="ok">Confirm Deposit</button><button id="cancel">Cancel</button><button id="del" hidden>Delete</button></div></dialog>
-<dialog id="cf"><p id="cft"></p><div class="row"><button class="pri" id="cfy"></button><button id="cfn">Cancel</button></div></dialog>
+<div class="row">
+<button class="pri" id="ok">Confirm Deposit</button>
+<button id="cancel">Cancel</button>
+<button id="del" hidden>Delete</button>
+</div>
+</dialog>
+
+<dialog id="cf">
+<p id="cft"></p>
+<div class="row">
+<button class="pri" id="cfy"></button>
+<button id="cfn">Cancel</button>
+</div>
+</dialog>
+
 <script>
-const $=id=>document.getElementById(id),KEY='p66795',GOAL=66795,CAP=100000,M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-const inr=n=>'₹'+n.toLocaleString('en-IN'),sum=a=>a.reduce((s,t)=>s+t.amount,0);
+const $=id=>document.getElementById(id),
+KEY='p66795',
+GOAL=66795,
+CAP=100000,
+M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+
+const inr=n=>'₹'+n.toLocaleString('en-IN'),
+sum=a=>a.reduce((s,t)=>s+t.amount,0);
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let tx=[],locked=false,editing=null,dl=null;
-try{tx=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){locked=true}
-const iso=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+
+let tx=[],locked=false,editing=null;
+
+try{
+tx=JSON.parse(localStorage.getItem(KEY)||'[]');
+}catch(e){
+locked=true;
+}
+
+const iso=()=>{
+const d=new Date();
+return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+};
+
 const dayNo=()=>Math.floor((Date.parse(iso())-Date.parse('2027-01-01'))/864e5)+1;
 const month=d=>d<'2027'?0:d>='2028'?11:+d.slice(5,7)-1;
 const doneMap=()=>new Map(tx.filter(t=>t.type=='challenge').map(t=>[t.amount,t]));
-function toast(m){$('toast').textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',4000)}
-function save(){try{if(locked)throw 0;localStorage.setItem(KEY,JSON.stringify(tx))}catch(e){toast('Could not save on this device. Export a CSV before closing.')}render()}
-function ask(text,label,fn){$('cft').textContent=text;$('cfy').textContent=label;$('cfy').onclick=()=>{$('cf').close();fn()};$('cf').showModal()}
-function open(t,n){editing=t||null;$('dt').textContent=t?'Edit deposit':'Add savings';$('type').value=t?t.type:'challenge';$('amt').value=t?t.amount:n||'';$('date').value=t?t.date:iso();$('note').value=t?t.note:'';$('err').textContent='';$('del').hidden=!t;$('dlg').showModal()}
-$('ok').onclick=()=>{
- const a=Number($('amt').value),type=$('type').value,date=$('date').value,err=m=>$('err').textContent=m;
- const others=tx.filter(t=>t!==editing);
- if(!Number.isInteger(a)||a<1)return err('Enter a whole rupee amount of ₹1 or more.');
- if(!date)return err('Choose the deposit date.');
- if(type=='challenge'){
-  if(a>365)return err('Challenge numbers run from 1 to 365. Choose Extra savings for this amount.');
-  if(others.some(t=>t.type=='challenge'&&t.amount==a))return err(inr(a)+' is already saved. Pick another number, or choose Extra savings if this is more cash.')}
- if(sum(others)+a>CAP)return err('Only '+inr(CAP-sum(others))+' of space is left in your money bank.');
- const rec={id:editing?editing.id:Date.now(),amount:a,type,date,note:$('note').value.trim()};
- tx=[...others,rec];$('dlg').close();save();
- const msgs=['Brilliant! One step closer.','Well done. Small deposits add up.','Great discipline today!','Your future self says thank you.'];
- const c=sum(tx.filter(t=>t.type=='challenge'));
- if(!locked)toast(editing?'Deposit updated.':msgs[tx.length%4]+' '+inr(a)+' added.'+(CAP-sum(tx)<GOAL-c?' Note: the bank no longer has room for the full challenge.':''))};
-const remove=t=>{tx=tx.filter(x=>x!==t);save();toast('Deposit removed.')};
-$('del').onclick=()=>{const t=editing;$('dlg').close();ask('Delete this '+inr(t.amount)+' deposit?','Delete',()=>remove(t))};
-$('add').onclick=()=>open();$('cancel').onclick=()=>$('dlg').close();$('cfn').onclick=()=>$('cf').close();
-$('undo').onclick=()=>{const t=[...tx].sort((a,b)=>b.id-a.id)[0];t?ask('Undo the '+inr(t.amount)+' deposit dated '+t.date+'?','Undo deposit',()=>remove(t)):toast('There are no deposits to undo.')};
-$('reset').onclick=()=>ask('Reset the challenge? This permanently deletes all '+tx.length+' deposits.','Delete everything',()=>{tx=[];locked=false;save()});
-$('q').oninput=$('f').onchange=()=>grid();
-$('grid').onclick=e=>{const n=+e.target.dataset.n;if(n)open(doneMap().get(n),n)};
-$('hist').onclick=e=>{const id=+e.target.dataset.id;if(id)open(tx.find(t=>t.id==id))};
-function grid(){const d=doneMap(),day=dayNo(),rec=day<1?365:day>365?0:366-day,q=$('q').value,f=$('f').value;let h='';
- for(let n=365;n;n--){const s=d.has(n);if((q&&n!=q)||(f=='done'&&!s)||(f=='pending'&&s))continue;
-  h+=`<button data-n="${n}" class="${s?'done':n==rec?'today':''}" aria-label="${inr(n)}${s?' saved':''}">${s?'✓':''}${n}</button>`}
- $('grid').innerHTML=h||'<small>No matching numbers.</small>'}
-function chart(vals,el){const max=Math.max(...vals,1);$(el).innerHTML=`<svg viewBox="0 0 360 150" role="img" aria-label="Monthly chart">`+vals.map((v,i)=>{const h=v/max*108;return`<rect x="${i*30+5}" y="${132-h}" width="20" height="${h}" rx="4" style="fill:var(--pt)"><title>${M[i]}: ${inr(v)}</title></rect><text x="${i*30+15}" y="145" text-anchor="middle">${M[i]}</text>`}).join('')+`<text x="2" y="11">Highest ${inr(Math.max(...vals,0))}</text></svg>`}
-function render(){
- const ch=tx.filter(t=>t.type=='challenge'),c=sum(ch),all=sum(tx),x=all-c,p=c/GOAL*100,day=dayNo(),d=doneMap();
- $('ring').style.setProperty('--v',p+'%');$('pct').textContent=p.toFixed(1)+'%';$('total').textContent=inr(all);$('left').textContent=inr(GOAL-c);
- $('today').textContent=day<1?'':day>365?'The 2027 challenge period has ended':`Day ${day}: ${d.has(366-day)?'today’s '+inr(366-day)+' is saved ✓':'save '+inr(366-day)+' today'}`;
- $('bars').innerHTML=[['Challenge target',c,GOAL],['Money bank capacity',all,CAP]].map(([l,v,m])=>`<div>${l}: ${inr(v)} of ${inr(m)}</div><div class="bar"><i style="width:${v/m*100}%"></i></div>`).join('');
- $('stats').innerHTML=[['Challenge savings',inr(c)],['Extra savings',inr(x)],['Left to reach target',inr(GOAL-c)],['Space left in bank',inr(CAP-all)],['Numbers completed',ch.length],['Numbers remaining',365-ch.length],['Total deposits made',tx.length],['Challenge day',day<1?'Not started':Math.min(day,365)+' of 365']].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('');
- const per=M.map((_,i)=>sum(tx.filter(t=>month(t.date)==i)));chart(per,'mchart');let run=0;chart(per.map((v,i)=>{run+=v;return i>month(iso())&&!v&&!per.slice(i).some(Boolean)?0:run}),'tchart');
- let D=0,a=0;$('miles').innerHTML='<tr><th>Month</th><th>Target</th><th>Saved</th><th>Difference</th></tr>'+M.map((m,i)=>{D+=new Date(2027,i+1,0).getDate();a+=sum(ch.filter(t=>month(t.date)==i));const goal=366*D-D*(D+1)/2,gap=a-goal;return`<tr><td>${m}</td><td>${inr(goal)}</td><td>${inr(a)}</td><td style="color:${gap>=0?'var(--g)':'var(--mute)'}">${gap>=0?'✓ +'+inr(gap):inr(-gap)+' to go'}</td></tr>`}).join('');
- $('hist').innerHTML=[...tx].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(t=>`<div class="item"><div><b>${inr(t.amount)}</b> ${t.type=='extra'?'Extra savings':'Challenge number '+t.amount}<br><small>${esc(t.date)} ${esc(t.note)}</small></div><button data-id="${+t.id}">Edit</button></div>`).join('')||'<p>No deposits yet. Tap Add Savings to record your first one.</p>';
- grid()}
-$('csv').onclick=async()=>{const cell=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
- const rows=[['Date','Amount (INR)','Type','Challenge number','Note'],...tx.map(t=>[t.date,t.amount,t.type,t.type=='challenge'?t.amount:'',t.note])];
- try{await dl.save({filename:'savings-2027.csv',data:'\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\n')})}catch(e){toast('The CSV was not saved.')}};
+
+function toast(m){
+$('toast').textContent=m;
+clearTimeout(toast.t);
+toast.t=setTimeout(()=>$('toast').textContent='',4000);
+}
+
+function save(){
+try{
+if(locked)throw 0;
+localStorage.setItem(KEY,JSON.stringify(tx));
+}catch(e){
+toast('Could not save on this device. Export a CSV before closing.');
+}
 render();
-if(locked)toast('Saved data could not be read. Changes will not be saved.');
-window.claude?.use('downloads').then(d=>{dl=d;$('csv').hidden=!d});
+}
+
+function ask(text,label,fn){
+$('cft').textContent=text;
+$('cfy').textContent=label;
+$('cfy').onclick=()=>{
+$('cf').close();
+fn();
+};
+$('cf').showModal();
+}
+
+function open(t,n){
+editing=t||null;
+$('dt').textContent=t?'Edit deposit':'Add savings';
+$('type').value=t?t.type:'challenge';
+$('amt').value=t?t.amount:n||'';
+$('date').value=t?t.date:iso();
+$('note').value=t?t.note:'';
+$('err').textContent='';
+$('del').hidden=!t;
+$('dlg').showModal();
+}
+
+$('ok').onclick=()=>{
+const a=Number($('amt').value),
+type=$('type').value,
+date=$('date').value,
+err=m=>$('err').textContent=m;
+
+const others=tx.filter(t=>t!==editing);
+
+if(!Number.isInteger(a)||a<1)
+return err('Enter a whole rupee amount of ₹1 or more.');
+
+if(!date)
+return err('Choose the deposit date.');
+
+if(type=='challenge'){
+if(a>365)
+return err('Challenge numbers run from 1 to 365. Choose Extra savings for this amount.');
+
+if(others.some(t=>t.type=='challenge'&&t.amount==a))
+return err(inr(a)+' is already saved. Pick another number, or choose Extra savings if this is more cash.');
+}
+
+if(sum(others)+a>CAP)
+return err('Only '+inr(CAP-sum(others))+' of space is left in your money bank.');
+
+const rec={
+id:editing?editing.id:Date.now(),
+amount:a,
+type,
+date,
+note:$('note').value.trim()
+};
+
+tx=[...others,rec];
+$('dlg').close();
+save();
+
+const msgs=[
+'Brilliant! One step closer.',
+'Well done. Small deposits add up.',
+'Great discipline today!',
+'Your future self says thank you.'
+];
+
+const c=sum(tx.filter(t=>t.type=='challenge'));
+
+if(!locked)
+toast(editing?'Deposit updated.':msgs[tx.length%4]+' '+inr(a)+' added.'+(CAP-sum(tx)<GOAL-c?' Note: the bank no longer has room for the full challenge.':''));
+};
+
+const remove=t=>{
+tx=tx.filter(x=>x!==t);
+save();
+toast('Deposit removed.');
+};
+
+$('del').onclick=()=>{
+const t=editing;
+$('dlg').close();
+ask('Delete this '+inr(t.amount)+' deposit?','Delete',()=>remove(t));
+};
+
+$('add').onclick=()=>open();
+$('cancel').onclick=()=>$('dlg').close();
+$('cfn').onclick=()=>$('cf').close();
+
+$('undo').onclick=()=>{
+const t=[...tx].sort((a,b)=>b.id-a.id)[0];
+t?ask('Undo the '+inr(t.amount)+' deposit dated '+t.date+'?','Undo deposit',()=>remove(t)):toast('There are no deposits to undo.');
+};
+
+$('reset').onclick=()=>ask(
+'Reset the challenge? This permanently deletes all '+tx.length+' deposits.',
+'Delete everything',
+()=>{
+tx=[];
+locked=false;
+save();
+}
+);
+
+$('q').oninput=$('f').onchange=()=>grid();
+
+$('grid').onclick=e=>{
+const n=+e.target.dataset.n;
+if(n)open(doneMap().get(n),n);
+};
+
+$('hist').onclick=e=>{
+const id=+e.target.dataset.id;
+if(id)open(tx.find(t=>t.id==id));
+};
+
+function grid(){
+const d=doneMap(),
+day=dayNo(),
+rec=day<1?365:day>365?0:366-day,
+q=$('q').value,
+f=$('f').value;
+
+let h='';
+
+for(let n=365;n;n--){
+const s=d.has(n);
+if((q&&n!=q)||(f=='done'&&!s)||(f=='pending'&&s))continue;
+
+h+=`<button data-n="${n}" class="${s?'done':n==rec?'today':''}" aria-label="${inr(n)}${s?' saved':''}">${s?'✓':''}${n}</button>`;
+}
+
+$('grid').innerHTML=h||'<small>No matching numbers.</small>';
+}
+
+function chart(vals,el){
+const max=Math.max(...vals,1);
+
+$(el).innerHTML=`<svg viewBox="0 0 360 150" role="img" aria-label="Monthly chart">`+
+vals.map((v,i)=>{
+const h=v/max*108;
+return`<rect x="${i*30+5}" y="${132-h}" width="20" height="${h}" rx="4" style="fill:var(--pt)"><title>${M[i]}: ${inr(v)}</title></rect><text x="${i*30+15}" y="145" text-anchor="middle">${M[i]}</text>`;
+}).join('')+
+`<text x="2" y="11">Highest ${inr(Math.max(...vals,0))}</text></svg>`;
+}
+
+function render(){
+const ch=tx.filter(t=>t.type=='challenge'),
+c=sum(ch),
+all=sum(tx),
+x=all-c,
+p=c/GOAL*100,
+day=dayNo(),
+d=doneMap();
+
+$('ring').style.setProperty('--v',p+'%');
+$('pct').textContent=p.toFixed(1)+'%';
+$('total').textContent=inr(all);
+$('left').textContent=inr(GOAL-c);
+
+$('today').textContent=day<1?'':day>365?'The 2027 challenge period has ended':`Day ${day}: ${d.has(366-day)?'today’s '+inr(366-day)+' is saved ✓':'save '+inr(366-day)+' today'}`;
+
+$('bars').innerHTML=[
+['Challenge target',c,GOAL],
+['Money bank capacity',all,CAP]
+].map(([l,v,m])=>`<div>${l}: ${inr(v)} of ${inr(m)}</div><div class="bar"><i style="width:${v/m*100}%"></i></div>`).join('');
+
+$('stats').innerHTML=[
+['Challenge savings',inr(c)],
+['Extra savings',inr(x)],
+['Left to reach target',inr(GOAL-c)],
+['Space left in bank',inr(CAP-all)],
+['Numbers completed',ch.length],
+['Numbers remaining',365-ch.length],
+['Total deposits made',tx.length],
+['Challenge day',day<1?'Not started':Math.min(day,365)+' of 365']
+].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('');
+
+const per=M.map((_,i)=>sum(tx.filter(t=>month(t.date)==i)));
+chart(per,'mchart');
+
+let run=0;
+chart(per.map((v,i)=>{
+run+=v;
+return i>month(iso())&&!v&&!per.slice(i).some(Boolean)?0:run;
+}),'tchart');
+
+let D=0,a=0;
+
+$('miles').innerHTML='<tr><th>Month</th><th>Target</th><th>Saved</th><th>Difference</th></tr>'+
+M.map((m,i)=>{
+D+=new Date(2027,i+1,0).getDate();
+a+=sum(ch.filter(t=>month(t.date)==i));
+const goal=366*D-D*(D+1)/2,
+gap=a-goal;
+
+return`<tr><td>${m}</td><td>${inr(goal)}</td><td>${inr(a)}</td><td style="color:${gap>=0?'var(--g)':'var(--mute)'}">${gap>=0?'✓ +'+inr(gap):inr(-gap)+' to go'}</td></tr>`;
+}).join('');
+
+$('hist').innerHTML=[...tx]
+.sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id)
+.map(t=>`<div class="item"><div><b>${inr(t.amount)}</b> ${t.type=='extra'?'Extra savings':'Challenge number '+t.amount}<br><small>${esc(t.date)} ${esc(t.note)}</small></div><button data-id="${+t.id}">Edit</button></div>`)
+.join('')||'<p>No deposits yet. Tap Add Savings to record your first one.</p>';
+
+grid();
+}
+
+/* CSV EXPORT - works in the installed Android app */
+$('csv').onclick=()=>{
+const cell=v=>{
+v=String(v);
+if(/^[=+\-@]/.test(v))v="'"+v;
+return '"'+v.replace(/"/g,'""')+'"';
+};
+
+const rows=[
+['Date','Amount (INR)','Type','Challenge number','Note'],
+...tx.map(t=>[
+t.date,
+t.amount,
+t.type,
+t.type=='challenge'?t.amount:'',
+t.note
+])
+];
+
+const blob=new Blob(
+['\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\n')],
+{type:'text/csv;charset=utf-8;'}
+);
+
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+
+a.href=url;
+a.download='savings-2027.csv';
+
+document.body.appendChild(a);
+a.click();
+a.remove();
+
+URL.revokeObjectURL(url);
+
+toast('CSV export started.');
+};
+
+render();
+
+if(locked)
+toast('Saved data could not be read. Changes will not be saved.');
 </script>
 
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .catch(error => console.error("Service Worker error:", error));
-  });
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./sw.js")
+.catch(error=>console.error("Service Worker error:",error));
+});
 }
 </script>
 
