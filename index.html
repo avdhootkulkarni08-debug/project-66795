@@ -128,4 +128,16 @@ $('csv').onclick=async()=>{const cell=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'
 render();
 if(locked)toast('Saved data could not be read. Changes will not be saved.');
 window.claude?.use('downloads').then(d=>{dl=d;$('csv').hidden=!d});
-</script></body></html>
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("Service Worker error:", error));
+  });
+}
+</script>
+
+</body>
+</html>
