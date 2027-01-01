@@ -374,7 +374,7 @@ $('pct').textContent=p.toFixed(1)+'%';
 $('total').textContent=inr(all);
 $('left').textContent=inr(GOAL-c);
 
-$('today').textContent=day<1?'':day>365?'The 2027 challenge period has ended':`Day ${day}: ${d.has(366-day)?'today’s '+inr(366-day)+' is saved ✓':'save '+inr(366-day)+' today'}`;
+$('today').textContent=day<1?'':day>365?'The 2027 challenge period has ended':`Day ${day}`;
 
 $('bars').innerHTML=[
 ['Challenge target',c,GOAL],
